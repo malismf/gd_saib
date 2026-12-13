@@ -39,5 +39,11 @@ theme_override_fonts/font = ExtResource("1_0jda6")
 theme_override_font_sizes/font_size = 30
 text = "Exit"
 
+[node name="PlatformingButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=637954151]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_0jda6")
+theme_override_font_sizes/font_size = 30
+text = "platforming"
+
 [connection signal="pressed" from="CenterContainer/VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
