@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://t8i0wxt4a648"]
+
+[ext_resource type="FontFile" uid="uid://dab4fllssdffx" path="res://fonts/font.ttf" id="1_0jda6"]
+[ext_resource type="Script" uid="uid://ycxchc21go3i" path="res://scenes/ui/menu_ui.gd" id="1_c7ajr"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=838852679]
+process_mode = 3
+script = ExtResource("1_c7ajr")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=501751387]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 22
+size_flags_vertical = 22
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1254153868]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1239539751]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_0jda6")
+theme_override_font_sizes/font_size = 72
+text = "Pause"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1378737477]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_0jda6")
+theme_override_font_sizes/font_size = 30
+text = "Resume"
+
+[node name="ExitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=86751247]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_0jda6")
+theme_override_font_sizes/font_size = 30
+text = "Exit"
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
