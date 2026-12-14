@@ -75,3 +75,4 @@ position = Vector2(48, 410)
 
 [node name="PauseMenu" parent="." instance=ExtResource("8_menu")]
 visible = false
+in_platforming = true
