@@ -1,23 +1,24 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cnwinqfb8y40s"]
 
-[ext_resource type="Script" path="res://scenes/items/fruit_pickup.gd" id="1_fruit"]
-[ext_resource type="SpriteFrames" path="res://assets/items/cherries_frames.tres" id="2_cherries"]
-[ext_resource type="SpriteFrames" path="res://assets/items/kiwi_frames.tres" id="3_kiwi"]
-[ext_resource type="SpriteFrames" path="res://assets/items/melon_frames.tres" id="4_melon"]
+[ext_resource type="Script" uid="uid://c45as6vb8wp3x" path="res://scenes/items/fruit_pickup.gd" id="1_fruit"]
+[ext_resource type="SpriteFrames" uid="uid://qsfc7ceuhar8" path="res://assets/items/cherries_frames.tres" id="2_cherries"]
+[ext_resource type="SpriteFrames" uid="uid://dbhvl4awxfml" path="res://assets/items/kiwi_frames.tres" id="3_kiwi"]
+[ext_resource type="SpriteFrames" uid="uid://belc2w8rw1wsh" path="res://assets/items/melon_frames.tres" id="4_melon"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fruit"]
 radius = 16.0
 
-[node name="FruitPickup" type="Area2D"]
+[node name="FruitPickup" type="Area2D" unique_id=558597612]
 collision_layer = 0
 script = ExtResource("1_fruit")
 fruit_animations = Array[SpriteFrames]([ExtResource("2_cherries"), ExtResource("3_kiwi"), ExtResource("4_melon")])
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1061856307]
 texture_filter = 1
-scale = Vector2(1.5, 1.5)
+scale = Vector2(3, 3)
 sprite_frames = ExtResource("2_cherries")
 autoplay = "default"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1283268586]
+scale = Vector2(2, 2)
 shape = SubResource("CircleShape2D_fruit")
