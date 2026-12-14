@@ -39,6 +39,11 @@ theme_override_fonts/font = ExtResource("1_0jda6")
 theme_override_font_sizes/font_size = 30
 text = "Exit"
 
+[node name="LevelButtonSpacer" type="Control" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+mouse_filter = 2
+
 [node name="PlatformingButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=637954151]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_0jda6")

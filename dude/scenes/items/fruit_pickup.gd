@@ -1,11 +1,10 @@
 extends Area2D
 
-const FRUIT_TEXTURES: Array[Texture2D] = [
-	preload("res://assets/items/cherries.png"),
-	preload("res://assets/items/kiwi.png"),
-	preload("res://assets/items/Melon.png"),
-]
+@export var fruit_animations: Array[SpriteFrames] = []
 
 
-func _ready() -> void:
-	$Sprite2D.texture = FRUIT_TEXTURES.pick_random()
+func _enter_tree() -> void:
+	if fruit_animations.is_empty():
+		return
+	var sprite: AnimatedSprite2D = $AnimatedSprite2D
+	sprite.sprite_frames = fruit_animations.pick_random()

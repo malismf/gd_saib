@@ -1,78 +1,132 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bfpfvy4bl1y36"]
 
-[ext_resource type="Texture2D" path="res://assets/parallax/parallax-mountain-bg.png" id="1_sky"]
-[ext_resource type="Texture2D" path="res://assets/parallax/parallax-mountain-montain-far.png" id="2_far"]
-[ext_resource type="Texture2D" path="res://assets/parallax/parallax-mountain-mountains.png" id="3_mountains"]
-[ext_resource type="Texture2D" path="res://assets/parallax/parallax-mountain-trees.png" id="4_trees"]
-[ext_resource type="Texture2D" path="res://assets/parallax/parallax-mountain-foreground-trees.png" id="5_foreground"]
+[ext_resource type="Texture2D" uid="uid://dy6rf3t4d4dxd" path="res://assets/parallax/parallax-mountain-bg.png" id="1_sky"]
+[ext_resource type="Texture2D" uid="uid://c73s0jgnxlksg" path="res://assets/parallax/parallax-mountain-montain-far.png" id="2_far"]
+[ext_resource type="Texture2D" uid="uid://di5uftgri0ttj" path="res://assets/parallax/parallax-mountain-mountains.png" id="3_mountains"]
+[ext_resource type="Texture2D" uid="uid://ce4xduhk0fjt3" path="res://assets/parallax/parallax-mountain-trees.png" id="4_trees"]
+[ext_resource type="Texture2D" uid="uid://0kris3x5voa8" path="res://assets/parallax/parallax-mountain-foreground-trees.png" id="5_foreground"]
+[ext_resource type="Script" uid="uid://2ctg0kjbw41e" path="res://scenes/levels/platforming_level.gd" id="6_level"]
+[ext_resource type="PackedScene" uid="uid://c21q88x7flb2c" path="res://scenes/characters/physics_dude.tscn" id="7_dude"]
+[ext_resource type="PackedScene" uid="uid://t8i0wxt4a648" path="res://scenes/ui/menu_ui.tscn" id="8_menu"]
+[ext_resource type="Texture2D" uid="uid://bfogwowvyfbdr" path="res://assets/ui/platforming_heart.png" id="9_heart"]
 
-[ext_resource type="Script" path="res://scenes/levels/platforming_level.gd" id="6_level"]
-[ext_resource type="PackedScene" path="res://scenes/characters/physics_dude.tscn" id="7_dude"]
-[ext_resource type="PackedScene" path="res://scenes/ui/menu_ui.tscn" id="8_menu"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health"]
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+bg_color = Color(0.1, 0.07, 0.13, 0.75)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
-[node name="PlatformingLevel" type="Node2D"]
+[node name="PlatformingLevel" type="Node2D" unique_id=857863438]
 script = ExtResource("6_level")
+gap = 59.0
 
-[node name="Background" type="Node2D" parent="."]
+[node name="Background" type="Node2D" parent="." unique_id=637892108]
 z_index = -1
 texture_filter = 1
 
-[node name="Sky" type="Parallax2D" parent="Background"]
+[node name="Sky" type="Parallax2D" parent="Background" unique_id=701122351]
 scroll_scale = Vector2(0, 0)
 repeat_size = Vector2(1360, 0)
 
-[node name="Sprite2D" type="Sprite2D" parent="Background/Sky"]
+[node name="Sprite2D" type="Sprite2D" parent="Background/Sky" unique_id=602298223]
 position = Vector2(-104, 0)
 scale = Vector2(5, 5)
 texture = ExtResource("1_sky")
 centered = false
 
-[node name="FarMountains" type="Parallax2D" parent="Background"]
+[node name="FarMountains" type="Parallax2D" parent="Background" unique_id=2124398466]
 scroll_scale = Vector2(0.15, 0)
 repeat_size = Vector2(1360, 0)
 
-[node name="Sprite2D" type="Sprite2D" parent="Background/FarMountains"]
+[node name="Sprite2D" type="Sprite2D" parent="Background/FarMountains" unique_id=1353862814]
 position = Vector2(-104, -40)
 scale = Vector2(5, 5)
 texture = ExtResource("2_far")
 centered = false
 
-[node name="Mountains" type="Parallax2D" parent="Background"]
+[node name="Mountains" type="Parallax2D" parent="Background" unique_id=125848108]
 scroll_scale = Vector2(0.35, 0)
 repeat_size = Vector2(2720, 0)
 
-[node name="Sprite2D" type="Sprite2D" parent="Background/Mountains"]
+[node name="Sprite2D" type="Sprite2D" parent="Background/Mountains" unique_id=1356921248]
 position = Vector2(0, 70)
 scale = Vector2(5, 5)
 texture = ExtResource("3_mountains")
 centered = false
 
-[node name="Trees" type="Parallax2D" parent="Background"]
+[node name="Trees" type="Parallax2D" parent="Background" unique_id=443853418]
 scroll_scale = Vector2(0.6, 0)
 repeat_size = Vector2(2720, 0)
 
-[node name="Sprite2D" type="Sprite2D" parent="Background/Trees"]
+[node name="Sprite2D" type="Sprite2D" parent="Background/Trees" unique_id=161230827]
 position = Vector2(0, -25)
 scale = Vector2(5, 5)
 texture = ExtResource("4_trees")
 centered = false
 
-[node name="ForegroundTrees" type="Parallax2D" parent="Background"]
+[node name="ForegroundTrees" type="Parallax2D" parent="Background" unique_id=1961201321]
 scroll_scale = Vector2(0.85, 0)
 repeat_size = Vector2(2720, 0)
 
-[node name="Sprite2D" type="Sprite2D" parent="Background/ForegroundTrees"]
+[node name="Sprite2D" type="Sprite2D" parent="Background/ForegroundTrees" unique_id=1456750783]
 position = Vector2(0, -65)
 scale = Vector2(5, 5)
 texture = ExtResource("5_foreground")
 centered = false
 
-[node name="Platforms" type="Node2D" parent="."]
+[node name="Platforms" type="Node2D" parent="." unique_id=985718438]
 position = Vector2(0, 450)
 
-[node name="PhysicsDude" parent="." instance=ExtResource("7_dude")]
-position = Vector2(48, 410)
+[node name="PhysicsDude" parent="." unique_id=419852926 instance=ExtResource("7_dude")]
+position = Vector2(48, 380)
 
-[node name="PauseMenu" parent="." instance=ExtResource("8_menu")]
+[node name="HealthHUD" type="CanvasLayer" parent="." unique_id=1512421280]
+
+[node name="Panel" type="PanelContainer" parent="HealthHUD" unique_id=291245138]
+texture_filter = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -62.0
+offset_top = 16.0
+offset_right = 62.0
+offset_bottom = 60.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_health")
+
+[node name="Hearts" type="HBoxContainer" parent="HealthHUD/Panel" unique_id=1336044608]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Heart1" type="TextureRect" parent="HealthHUD/Panel/Hearts" unique_id=2005012450]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("9_heart")
+stretch_mode = 5
+
+[node name="Heart2" type="TextureRect" parent="HealthHUD/Panel/Hearts" unique_id=1697828031]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("9_heart")
+stretch_mode = 5
+
+[node name="Heart3" type="TextureRect" parent="HealthHUD/Panel/Hearts" unique_id=291987759]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("9_heart")
+stretch_mode = 5
+
+[node name="PauseMenu" parent="." unique_id=1784687230 instance=ExtResource("8_menu")]
 visible = false
 in_platforming = true

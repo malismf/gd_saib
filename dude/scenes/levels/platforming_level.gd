@@ -3,15 +3,21 @@ extends Node2D
 const WoodenPlatform := preload("res://scenes/items/wooden_platform.gd")
 const WOODEN_PLATFORM_SCENE := preload("res://scenes/items/wooden_platform.tscn")
 const FRUIT_SCENE := preload("res://scenes/items/fruit_pickup.tscn")
+const MAX_HEALTH := 3
+const FALL_MARGIN := 64.0
+const LOST_HEART_MODULATE := Color(0.6, 0.6, 0.6, 0.35)
 
 @export_range(96.0, 20000.0, 1.0, "or_greater") var level_length: float = 3040.0
 @export_range(0.0, 256.0, 1.0, "or_greater") var gap: float = 32.0
 
+var _health := MAX_HEALTH
 var _restart_pending := false
 
 @onready var platforms: Node2D = $Platforms
 @onready var player: CharacterBody2D = $PhysicsDude
 @onready var camera: Camera2D = $PhysicsDude/Camera2D
+@onready var hearts: HBoxContainer = $HealthHUD/Panel/Hearts
+@onready var _spawn_position: Vector2 = player.position
 
 
 func _ready() -> void:
@@ -28,6 +34,33 @@ func _ready() -> void:
 	camera.limit_top = 0
 	camera.limit_bottom = ceili(viewport_size.y)
 	camera.enabled = true
+	_update_hearts()
+
+
+func _physics_process(_delta: float) -> void:
+	var fall_y := maxf(camera.limit_bottom, platforms.position.y) + FALL_MARGIN
+	if _restart_pending or player.position.y <= fall_y:
+		return
+
+	_health -= 1
+	_update_hearts()
+	if _health == 0:
+		_queue_restart()
+		return
+
+	_respawn_player()
+
+
+func _respawn_player() -> void:
+	player.position = _spawn_position
+	player.velocity = Vector2.ZERO
+	player.reset_physics_interpolation()
+
+
+func _update_hearts() -> void:
+	for index in hearts.get_child_count():
+		var heart := hearts.get_child(index) as TextureRect
+		heart.modulate = Color.WHITE if index < _health else LOST_HEART_MODULATE
 
 
 func _generate_platforms() -> WoodenPlatform:
@@ -53,7 +86,12 @@ func _generate_platforms() -> WoodenPlatform:
 
 
 func _on_fruit_body_entered(body: Node2D) -> void:
-	if body != player or _restart_pending:
+	if body == player:
+		_queue_restart()
+
+
+func _queue_restart() -> void:
+	if _restart_pending:
 		return
 	_restart_pending = true
 	_restart_level.call_deferred()
@@ -67,6 +105,10 @@ func _restart_level() -> void:
 	var error := tree.reload_current_scene()
 	if error != OK:
 		_restart_pending = false
+		if _health == 0:
+			_health = MAX_HEALTH
+			_update_hearts()
+			_respawn_player()
 		push_error("Could not restart the platforming level (%s)." % error_string(error))
 		return
 	tree.paused = false
