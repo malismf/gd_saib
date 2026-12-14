@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/terrain.png" id="1_terrain"]
+[ext_resource type="Script" path="res://scenes/items/wooden_platform.gd" id="2_platform"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wood"]
+atlas = ExtResource("1_terrain")
+region = Rect2(272, 16, 48, 5)
+filter_clip = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wood"]
+size = Vector2(96, 10)
+
+[node name="WoodenPlatform" type="AnimatableBody2D"]
+texture_filter = 1
+script = ExtResource("2_platform")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_wood")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_wood")
